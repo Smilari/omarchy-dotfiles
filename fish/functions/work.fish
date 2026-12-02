@@ -9,7 +9,7 @@ function work --description 'Bitácora: work [filtro] | new <slug> ["Título"] [
         case new
             set -l slug ""
             set -l titulo ""
-            set -l parent —
+            set -l parent -
             set -l resto $argv[2..-1]
             while test (count $resto) -gt 0
                 switch $resto[1]
@@ -29,7 +29,7 @@ function work --description 'Bitácora: work [filtro] | new <slug> ["Título"] [
                 echo 'uso: work new <slug> ["Título"] [-p <padre>]'
                 return 1
             end
-            if test "$parent" != — -a ! -d "$base/$parent"
+            if test "$parent" != "-"; and not test -d "$base/$parent"
                 echo "no existe el padre: $parent"
                 return 1
             end
@@ -44,11 +44,11 @@ function work --description 'Bitácora: work [filtro] | new <slug> ["Título"] [
             set -l hoy (date +%F)
             printf '%s\n' --- \
                 'estado: activo' \
-                'esperando: —' "parent: $parent" 'planner: —' 'noc: —' 'mda: —' \
+                'esperando: -' "parent: $parent" 'planner: -' 'noc: -' 'mda: -' \
                 "actualizado: $hoy" --- \
                 "# $titulo" '' '## TL;DR' '' '## Próximo paso' '' \
                 '## Pendientes' '' '- [ ] ' '' '## Decisiones' '' '## Referencias' '' >$dir/README.md
-            printf '# Log — %s\n\n- %s — Creado.\n' $titulo $hoy >$dir/log.md
+            printf '# Log · %s\n\n- %s · Creado.\n' $titulo $hoy >$dir/log.md
             cd $dir
             nano README.md
 
@@ -71,7 +71,7 @@ function work --description 'Bitácora: work [filtro] | new <slug> ["Título"] [
                 return 1
             end
             set -l hoy (date +%F)
-            printf '- %s — %s\n' $hoy (string join ' ' -- $texto) >>$base/$slug/log.md
+            printf '- %s · %s\n' $hoy (string join ' ' -- $texto) >>$base/$slug/log.md
             sed -i -E "s/^actualizado:.*/actualizado: $hoy/" $base/$slug/README.md
             tail -1 $base/$slug/log.md
 
@@ -83,7 +83,7 @@ function work --description 'Bitácora: work [filtro] | new <slug> ["Título"] [
             end
             set -l hoy (date +%F)
             sed -i -E "s/^estado:.*/estado: cerrado/; s/^actualizado:.*/actualizado: $hoy/" $base/$slug/README.md
-            printf '- %s — Cerrado.\n' $hoy >>$base/$slug/log.md
+            printf '- %s · Cerrado.\n' $hoy >>$base/$slug/log.md
             git -C $OPS_BASE mv work/$slug archive/$slug; or return 1
             work index
             echo "→ archive/$slug"
