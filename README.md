@@ -106,7 +106,7 @@ fallback); si esas credenciales rotan, hay que actualizarlas en cada nodo.
 | `work new <slug> ["Título"] [-p <padre>]` | Crea un item (`README.md` + `log.md`), opcionalmente hijo de otro. En el selector, `Ctrl-E` abre el README y `Ctrl-L` el log |
 | `work close <slug>` | Marca el item como cerrado y lo mueve a `archive/` |
 | `work index` | Regenera el índice de items en el `README.md` raíz |
-| `graph login` / `token` / `status` / `sync` / `logout` | Token de Microsoft Graph compartido por todas las terminales: sale de Azure CLI (`login` una vez, después renueva solo) y, si falta o no tiene permisos, del de Graph Explorer cargado con `token` (~24 h); `sync` sincroniza mail, teams y planner juntos |
+| `graph token` / `estado` / `sync` / `logout` | Token de Microsoft Graph (el de Graph Explorer, ~24 h) compartido por todas las terminales; `sync` sincroniza mail, teams y planner juntos |
 | `planner plans` / `sync` / `apply` | Baja planners de Microsoft como Markdown y muestra qué cambió; `apply` escribe cambios con simulacro y confirmación |
 | `mail sync` / `lista` / `leer` / `buscar` / `ticket <ID>` / `tickets` | Correo de trabajo vía Graph (solo lectura): por tipo, historia de tickets NOC/MDA y cruce con la bitácora |
 | `vault buscar` / `ver` / `copiar` / `crear` / `editar` / `mover` / `borrar` / `inventario` | VaultWarden del equipo vía `bw`, con simulacro antes de escribir |
@@ -117,8 +117,7 @@ Estas funciones trabajan sobre el repo que indique `$OPS_BASE` y delegan en
 scripts que viven en ese repo, no en este: `tools/work-index.py`, `tools/graph.py`,
 `tools/planner.py` (con la lista de planners en `tools/planners.tsv`), `tools/teams.py`, `tools/mail.py`, `tools/vault.py` y `tools/snapshot.py`.
 El token de Graph se guarda en `$XDG_RUNTIME_DIR` (en memoria, permisos 600): sobrevive a
-cerrar terminales y se borra al cerrar sesión o reiniciar. La sesión de Azure CLI (`azure-cli`)
-vive en `~/.azure` y renueva el token sola.
+cerrar terminales y se borra al cerrar sesión o reiniciar.
 
 ---
 
