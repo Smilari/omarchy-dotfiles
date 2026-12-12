@@ -1,4 +1,5 @@
-complete -c graph -f -n '__fish_use_subcommand' -a token -d 'cargar el token de Graph Explorer'
+complete -c graph -f -n '__fish_use_subcommand' -a login -d 'login de Azure CLI (una vez, renueva solo)'
+complete -c graph -f -n '__fish_use_subcommand' -a token -d 'cargar a mano el token de Graph Explorer'
 complete -c graph -f -n '__fish_use_subcommand' -a status -d 'de dónde sale el token y cuándo vence'
 complete -c graph -f -n '__fish_use_subcommand' -a sync -d 'mail, teams y planner juntos'
 complete -c graph -f -n '__fish_use_subcommand' -a logout -d 'borrar el token guardado'
