@@ -92,7 +92,7 @@ su cuenta. Sin esa configuración no tienen a dónde conectarse.
 | `vmfs <host> [ruta]` / `vmfs-u [host]` | Monta y desmonta el filesystem remoto vía sshfs (`vmfs-u` sin host elige de los montados) |
 | `gf <host>` | Estado de un servicio GlassFish y sus instancias |
 | `myq [-f] "<sql>"\|archivo.sql <host>…` | Ejecuta SQL en uno o varios MySQL por SSH; pide confirmación si detecta escritura sobre producción |
-| `vpn-up` / `vpn-down` / `vpn-status` | Levanta una VPN Forti vía systemd y fija los dominios DNS (espera a que la interfaz ppp tenga DNS) |
+| `vpn-up` / `vpn-down` / `vpn-status` | Levanta una VPN Forti vía systemd y fija los dominios DNS (espera a que la interfaz ppp tenga DNS). `VPN_DNS`, opcional, fija también los servidores |
 
 `myq` no selecciona base: prefijá `USE <base>;` o pasalo en el `.sql`.
 Autentica con `sudo` contra `/root/.my.cnf` (o `/etc/mysql/debian.cnf` como

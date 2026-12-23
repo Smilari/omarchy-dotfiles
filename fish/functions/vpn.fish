@@ -1,4 +1,5 @@
 # Requiere: VPN_PROFILE, VPN_DOMAINS, VPN_DNS_TEST
+# Opcional: VPN_DNS, lista de servidores que reemplaza a los que empuja la VPN
 set -q VPN_PROFILE; or set -g VPN_PROFILE default
 set -q VPN_DOMAINS; or set -g VPN_DOMAINS ""
 set -q VPN_DNS_TEST; or set -g VPN_DNS_TEST example.internal
@@ -44,11 +45,19 @@ function vpn-status --description 'Estado de la VPN, IP y DNS interno'
     echo -n "dns test: "; resolvectl query $VPN_DNS_TEST 2>&1 | head -1
 end
 
-function vpn-dns --description 'Fija los dominios de búsqueda internos en la interfaz de la VPN'
+function vpn-dns --description 'Fija DNS y dominios internos en la interfaz de la VPN'
     set -l iface (__vpn_iface)
     if test -z "$iface"
         echo "VPN no detectada"; return 1
     end
+    if set -q VPN_DNS; and test -n "$VPN_DNS"
+        sudo resolvectl dns $iface $VPN_DNS
+    end
+    # Un proveedor público (Cloudflare en el menú de Omarchy) activa DNS cifrado
+    # para todas las interfaces. En la de la VPN se apaga, junto con DNSSEC.
+    sudo resolvectl dnsovertls $iface no
+    sudo resolvectl dnssec $iface no
     sudo resolvectl domain $iface $VPN_DOMAINS
-    echo "dominios internos fijados en $iface"
+    resolvectl flush-caches
+    echo "DNS y dominios internos fijados en $iface"
 end
